@@ -71,7 +71,7 @@
     d.innerHTML = '<div class="b"><div class="logo">進</div><h2>製作進捗表</h2><p>はじめに1回だけ、会社のアカウント（または部署のGmail）でログインします。</p>' +
       '<button type="button" id="applogin-go">Google でログイン</button><p class="s" id="applogin-msg">押すと Google の画面が開きます。</p></div>';
     var st = document.createElement('style');
-    st.textContent = '#applogin{position:fixed;inset:0;z-index:9999;background:rgba(16,23,42,.92);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}' +
+    st.textContent = '#applogin[hidden]{display:none!important}#applogin{position:fixed;inset:0;z-index:9999;background:rgba(16,23,42,.92);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}' +
       '#applogin .b{background:#fff;color:#1B2230;border-radius:18px;padding:28px 24px;max-width:380px;width:100%;text-align:center}' +
       '#applogin .logo{width:64px;height:64px;margin:0 auto 10px;border-radius:16px;background:#14213D;color:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;border-bottom:6px solid #E8590C}' +
       '#applogin h2{margin:0 0 8px;font-size:20px}#applogin p{margin:0 0 16px;line-height:1.6;font-size:14px}#applogin .s{color:#6B7486;font-size:12.5px;margin:14px 0 0}' +
