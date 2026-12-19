@@ -53,13 +53,14 @@
       if (d.token) { setToken(d.token); nonce = ''; clearInterval(poll); hideLogin(); var w = waiting; waiting = []; w.forEach(function (a) { call.apply(null, a); }); }
     }).catch(function () {});
   }
-  function startLogin() {
+  function startLogin(base) {
     nonce = rnd();
     try { sessionStorage.appNonce = nonce; } catch (_) {}
-    var url = CFG.login + (CFG.login.indexOf('?') < 0 ? '?' : '&') + 'app=login&n=' + nonce;
+    base = base || CFG.login;
+    var url = base + (base.indexOf('?') < 0 ? '?' : '&') + 'app=login&n=' + nonce;
     var w = window.open(url, '_blank');
     if (!w) location.href = url;
-    document.getElementById('applogin-msg').textContent = 'Google の画面でログインしてください。「登録しました」と出たら、その画面を閉じてこのアプリに戻ってください。';
+    document.getElementById('applogin-msg').textContent = 'Google の画面でログインしてください。「登録しました」と出たら、その画面を閉じてこのアプリに戻ってください。「ファイルを開くことができません」と出たら、もう一方のボタンを試すか、ブラウザで他の Google アカウントからログアウトしてください。';
     clearInterval(poll); poll = setInterval(claim, 2500);
     setTimeout(function () { clearInterval(poll); }, 15 * 60 * 1000);
   }
@@ -68,17 +69,19 @@
     var d = document.getElementById('applogin');
     if (d) return d;
     d = document.createElement('div'); d.id = 'applogin';
-    d.innerHTML = '<div class="b"><div class="logo">進</div><h2>製作進捗表</h2><p>はじめに1回だけ、会社のアカウント（または部署のGmail）でログインします。</p>' +
-      '<button type="button" id="applogin-go">Google でログイン</button><p class="s" id="applogin-msg">押すと Google の画面が開きます。</p></div>';
+    d.innerHTML = '<div class="b"><div class="logo">進</div><h2>製作進捗表</h2><p>はじめに1回だけ、Google でログインします。どちらかを押してください。</p>' +
+      '<button type="button" id="applogin-go">会社のアカウント（@spmadoka.co.jp）</button>' +
+      '<button type="button" id="applogin-gmail" class="g2">部署の Gmail（@gmail.com）</button><p class="s" id="applogin-msg">押すと Google の画面が開きます。</p></div>';
     var st = document.createElement('style');
     st.textContent = '#applogin[hidden]{display:none!important}#applogin{position:fixed;inset:0;z-index:9999;background:rgba(16,23,42,.92);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}' +
       '#applogin .b{background:#fff;color:#1B2230;border-radius:18px;padding:28px 24px;max-width:380px;width:100%;text-align:center}' +
       '#applogin .logo{width:64px;height:64px;margin:0 auto 10px;border-radius:16px;background:#14213D;color:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;border-bottom:6px solid #E8590C}' +
       '#applogin h2{margin:0 0 8px;font-size:20px}#applogin p{margin:0 0 16px;line-height:1.6;font-size:14px}#applogin .s{color:#6B7486;font-size:12.5px;margin:14px 0 0}' +
-      '#applogin button{width:100%;font:inherit;font-weight:700;font-size:16px;padding:13px;border:0;border-radius:12px;background:#1a73e8;color:#fff;cursor:pointer}';
+      '#applogin button{width:100%;font:inherit;font-weight:700;font-size:16px;padding:13px;border:0;border-radius:12px;background:#1a73e8;color:#fff;cursor:pointer}#applogin button.g2{margin-top:10px;background:#fff;color:#1a73e8;border:2px solid #1a73e8}';
     document.head.appendChild(st);
     document.body.appendChild(d);
-    document.getElementById('applogin-go').onclick = startLogin;
+    document.getElementById('applogin-go').onclick = function () { startLogin(CFG.loginCo || CFG.login); };
+    document.getElementById('applogin-gmail').onclick = function () { startLogin(CFG.login); };
     return d;
   }
   function showLogin() { if (document.body) el().hidden = false; else document.addEventListener('DOMContentLoaded', function () { el().hidden = false; }); }
