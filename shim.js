@@ -35,6 +35,7 @@
       if (k === 'withSuccessHandler') return function (f) { ok = f; return o; };
       if (k === 'withFailureHandler') return function (f) { ng = f; return o; };
       if (k === 'withUserObject') return function () { return o; };
+      if (k === 'canAsa') return function () { ok && ok(/^v1\.\d+\.[0-9a-f]+m\./.test(token())); }; // 朝礼の紙のボタン：ログインした時に付いた印で見分ける
       return function () { call(String(k), [].slice.call(arguments), ok, ng); };
     } });
     return o;
