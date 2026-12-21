@@ -1,7 +1,7 @@
 {
  "name": "製作進捗表",
  "short_name": "製作進捗表",
- "id": "./",
+ "id": "/seisaku-app/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
