@@ -87,6 +87,14 @@
   }
   function showLogin() { if (document.body) el().hidden = false; else document.addEventListener('DOMContentLoaded', function () { el().hidden = false; }); }
   function hideLogin() { var d = document.getElementById('applogin'); if (d) d.hidden = true; }
+  // 画面のいちばん下に「ログインし直す」（12/22：朝礼用のボタンは、ログインした時に付く印で出すため。前からログインしている人はここから）
+  function relogin() {
+    var p = document.createElement('p'); p.style.cssText = 'text-align:center;margin:8px 0 28px;font-size:13px';
+    p.innerHTML = '<button type="button" id="relogin" style="font:inherit;border:0;background:none;color:inherit;opacity:.7;text-decoration:underline;cursor:pointer;padding:10px">ログインし直す</button>';
+    document.body.appendChild(p);
+    document.getElementById('relogin').onclick = function () { setToken(''); waiting.push(['getBoardData', [], function () { location.reload(); }, null]); showLogin(); };
+  }
+  if (document.body) relogin(); else document.addEventListener('DOMContentLoaded', relogin);
   window.addEventListener('online', function () { if (typeof load === 'function') load(); });
   if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 })();
